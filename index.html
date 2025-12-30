@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>守护亚马逊雨林 | 每一次点击，都是对未来的呼吸</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 音效控制 -->
+    <div class="sound-control" id="soundControl">
+        <i class="fas fa-volume-up"></i>
+    </div>
+    
+    <!-- 导航控制 -->
+    <div class="nav-controls">
+        <button class="nav-btn prev-btn" onclick="prevPage()">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="nav-btn next-btn-nav" onclick="nextPage()">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+    
+    <!-- 分享弹窗 -->
+    <div class="share-modal" id="shareModal">
+        <div class="share-modal-content">
+            <h2 class="share-modal-title">分享守护宣言</h2>
+            <p class="share-modal-text">将亚马逊雨林的保护理念传递给更多人，共同守护地球之肺！</p>
+            
+            <div class="share-qr">
+                <div class="qr-placeholder">
+                    扫描二维码<br>访问页面
+                </div>
+            </div>
+            
+            <div class="share-link-container">
+                <p style="margin-bottom: 10px; color: #C8E6C9; font-size: 1rem;">复制下方链接分享给朋友：</p>
+                <a href="https://protect-amazon-rainforest.org" class="share-link" id="shareLink">
+                    https://protect-amazon-rainforest.org
+                </a>
+                <p style="font-size: 0.9rem; color: #A5D6A7;">或直接扫描上方二维码</p>
+            </div>
+            
+            <div class="share-actions">
+                <button class="copy-btn" id="copyBtn">
+                    <i class="far fa-copy"></i> 复制链接
+                </button>
+                <button class="close-share-btn" onclick="closeShareModal()">
+                    <i class="fas fa-times"></i> 关闭
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 页面容器 -->
+    <div class="pages-container" id="pagesContainer">
+        <!-- 页面1: 封面页 -->
+        <div class="page page-1 active" id="page1">
+            <div class="page-content">
+                <h1 class="page-title">守护亚马逊雨林</h1>
+                <p class="subtitle">每一次点击，都是对未来的呼吸</p>
+                <div class="touch-hint">轻触页面继续探索</div>
+            </div>
+            <div class="btn-container">
+                <button class="next-btn" onclick="nextPage()">
+                    开始探索 <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 页面2: 地球之肺 -->
+        <div class="page page-2" id="page2">
+            <div class="page-content">
+                <h2 class="page-title">地球之肺</h2>
+                <p class="page-text">亚马逊雨林为地球提供<span class="highlight">20%的氧气供给</span>，是维持全球碳氧平衡的关键。</p>
+                <div class="lungs-container">
+                    <div class="lungs"></div>
+                </div>
+                <div class="oxygen-text">20%</div>
+                <p class="page-text">每年吸收约20亿吨二氧化碳，相当于全球化石燃料排放的5%。</p>
+            </div>
+            <div class="btn-container">
+                <button class="next-btn" onclick="nextPage()">
+                    继续探索 <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 页面3: 生物方舟 -->
+        <div class="page page-3" id="page3">
+            <div class="page-content">
+                <h2 class="page-title">生物方舟</h2>
+                <p class="page-text">亚马逊雨林拥有全球<span class="highlight">10%的已知物种</span>，是地球上生物多样性最丰富的宝库。</p>
+                
+                <div class="species-explorer">
+                    <div class="species-grid" id="speciesGrid">
+                        <!-- 物种网格将通过JavaScript生成 -->
+                    </div>
+                    
+                    <div class="species-info-panel" id="speciesInfoPanel">
+                        <h3 class="species-info-title" id="speciesInfoTitle">选择一种生物了解详情</h3>
+                        <p class="species-info-desc" id="speciesInfoDesc">点击上方的生物图标，了解它们在雨林生态系统中的重要作用。</p>
+                    </div>
+                    
+                    <div class="biodiversity-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">40,000+</div>
+                            <div class="stat-label">植物物种</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">1,300+</div>
+                            <div class="stat-label">哺乳动物</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">1,500+</div>
+                            <div class="stat-label">鸟类</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">2,500+</div>
+                            <div class="stat-label">鱼类</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="btn-container">
+                <button class="next-btn" onclick="nextPage()">
+                    继续探索 <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 页面4: 气候稳定器 -->
+        <div class="page page-4" id="page4">
+            <div class="page-content">
+                <h2 class="page-title">气候稳定器</h2>
+                <p class="page-text">亚马逊雨林通过水循环调节全球气温，稳定气候模式。</p>
+                
+                <div class="water-cycle">
+                    <div class="water-drop"></div>
+                    <div class="water-drop"></div>
+                    <div class="water-drop"></div>
+                    <div class="water-drop"></div>
+                    <div class="water-drop"></div>
+                </div>
+                
+                <p class="page-text">雨林通过蒸腾作用将水分释放到大气中，形成"飞河"现象，影响整个南美洲甚至全球的降雨模式。</p>
+                
+                <div class="climate-facts">
+                    <p class="page-text">• 每天释放200亿吨水蒸气<br>
+                    • 影响全球降雨分布<br>
+                    • 调节区域气温<br>
+                    • 维持碳循环平衡</p>
+                </div>
+            </div>
+            <div class="btn-container">
+                <button class="next-btn" onclick="nextPage()">
+                    正视危机 <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 页面5: 生机VS危机选择页 -->
+        <div class="page page-5" id="page5">
+            <div class="page-content">
+                <h2 class="choice-title">生机 vs 危机</h2>
+                <p class="page-text">了解亚马逊雨林的两面性：蓬勃的生机与严峻的危机</p>
+                
+                <div class="dual-buttons">
+                    <button class="choice-btn life-btn" onclick="showLifePage()">
+                        <i class="fas fa-seedling"></i> 生机勃勃的雨林
+                    </button>
+                    <button class="choice-btn crisis-btn" onclick="showCrisisPage()">
+                        <i class="fas fa-fire"></i> 危机四伏的雨林
+                    </button>
+                </div>
+                
+                <p class="page-text">选择一个视角，深入了解亚马逊雨林的现状</p>
+            </div>
+            <div class="btn-container">
+                <button class="next-btn" onclick="nextPage()">
+                    跳过此部分 <i class="fas fa-forward"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 页面5-1: 生机页面 -->
+        <div class="page page-5-1" id="page5-1">
+            <button class="back-btn" onclick="goToPage(5)">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="page-content">
+                <h2 class="page-title">生机勃勃的雨林</h2>
+                <p class="page-text">亚马逊雨林是地球上最具活力的生态系统，蕴藏着无尽的生命奇迹。</p>
+                
+                <div class="life-comparison">
+                    <div class="comparison-slider">
+                        <div class="comparison-before"></div>
+                        <div class="comparison-after" id="lifeComparisonAfter"></div>
+                        <div class="slider-handle" id="lifeSliderHandle">
+                            <i class="fas fa-arrows-alt-h"></i>
+                        </div>
+                    </div>
+                    <p class="page-text">拖动滑块，见证雨林的生机与活力</p>
+                    
+                    <div class="life-stats">
+                        <div class="life-stat">
+                            <div class="life-number">550万</div>
+                            <div class="life-desc">平方公里原始雨林</div>
+                        </div>
+                        <div class="life-stat">
+                            <div class="life-number">400+</div>
+                            <div class="life-desc">原住民族群</div>
+                        </div>
+                        <div class="life-stat">
+                            <div class="life-number">2,000+</div>
+                            <div class="life-desc">鸟类和哺乳动物</div>
+                        </div>
+                        <div class="life-stat">
+                            <div class="life-number">2,500亿</div>
+                            <div class="life-desc">棵树木</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="btn-container">
+                <button class="next-btn" onclick="goToPage(5)">
+                    <i class="fas fa-arrow-left"></i> 返回选择
+                </button>
+            </div>
+        </div>
+        
+        <!-- 页面5-2: 危机页面 -->
+        <div class="page page-5-2" id="page5-2">
+            <button class="back-btn" onclick="goToPage(5)">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="page-content">
+                <h2 class="page-title">危机四伏的雨林</h2>
+                <p class="page-text">亚马逊雨林正面临着前所未有的威胁，每一分钟都在消失。</p>
+                
+                <div class="crisis-comparison">
+                    <div class="crisis-slider">
+                        <div class="crisis-before"></div>
+                        <div class="crisis-after" id="crisisComparisonAfter"></div>
+                        <div class="crisis-handle" id="crisisSliderHandle">
+                            <i class="fas fa-arrows-alt-h"></i>
+                        </div>
+                    </div>
+                    <p class="page-text">拖动滑块，亲眼见证雨林面临的威胁</p>
+                    
+                    <div class="crisis-warning">
+                        <p>自1970年以来，亚马逊雨林已经失去了<span class="highlight-red">20%的面积</span>，相当于<span class="highlight-red">一个法国</span>的国土面积。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="btn-container">
+                <button class="next-btn" onclick="showCrisisRoots()">
+                    查看危机根源 <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 页面6: 危机现场 -->
+        <div class="page page-6" id="page6">
+            <div class="page-content">
+                <h2 class="page-title">危机现场</h2>
+                <p class="page-text">每分钟，相当于<span class="highlight-red">1.5个足球场</span>的雨林正在消失。</p>
+                
+                <div class="crisis-visual">
+                    <div class="football-field">
+                        <div class="field-disappear"></div>
+                        <div class="field-text">每分钟消失1.5个足球场面积的雨林</div>
+                    </div>
+                    
+                    <div class="crisis-stats">
+                        <div class="crisis-stat">
+                            <div class="crisis-number">20%</div>
+                            <div class="crisis-desc">已消失面积</div>
+                        </div>
+                        <div class="crisis-stat">
+                            <div class="crisis-number">75,000</div>
+                            <div class="crisis-desc">物种面临威胁</div>
+                        </div>
+                        <div class="crisis-stat">
+                            <div class="crisis-number">200亿吨</div>
+                            <div class="crisis-desc">年碳释放量</div>
+                        </div>
+                        <div class="crisis-stat">
+                            <div class="crisis-number">400个</div>
+                            <div class="crisis-desc">原住民族群受影响</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="btn-container">
+                <button class="next-btn" onclick="nextPage()">
+                    下一个原因 <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 页面7: 危机根源 - 农业扩张 -->
+        <div class="page page-7" id="page7">
+            <div class="page-content">
+                <h2 class="page-title">危机根源</h2>
+                <p class="page-text">农业扩张是雨林破坏的主要原因，占<span class="highlight-red">60%</span>的砍伐面积。</p>
+                
+                <div class="cause-detail">
+                    <div class="cause-visual"></div>
+                    <div class="cause-percentage">60%</div>
+                    <div class="cause-title">农业扩张</div>
+                    <div class="cause-impact">
+                        <p>大豆种植和畜牧业是主要驱动力，为满足全球肉制品需求而不断扩张。</p>
+                        <p>• 牛肉生产是最大驱动力<br>
+                        • 大豆种植用于动物饲料<br>
+                        • 每年导致数千平方公里雨林消失</p>
+                    </div>
+                </div>
+            </div>
+            <div class="btn-container">
+                <button class="next-btn" onclick="nextPage()">
+                    下一个原因 <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 页面8: 危机根源 - 非法砍伐 -->
+        <div class="page page-8" id="page8">
+            <div class="page-content">
+                <h2 class="page-title">危机根源</h2>
+                <p class="page-text">非法砍伐占雨林破坏的<span class="highlight-red">20%</span>，珍贵木材被非法交易。</p>
+                
+                <div class="cause-detail">
+                    <div class="cause-visual"></div>
+                    <div class="cause-percentage">20%</div>
+                    <div class="cause-title">非法砍伐</div>
+                    <div class="cause-impact">
+                        <p>红木、桃花心木等珍贵木材的非法交易，导致大面积原始森林被毁。</p>
+                        <p>• 非法木材市场规模达数十亿美元<br>
+                        • 破坏生物栖息地<br>
+                        • 削弱雨林生态功能</p>
+                    </div>
+                </div>
+            </div>
+            <div class="btn-container">
+                <button class="next-btn" onclick="nextPage()">
+                    下一个原因 <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 页面9: 危机根源 - 矿业开采 -->
+        <div class="page page-9" id="page9">
+            <div class="page-content">
+                <h2 class="page-title">危机根源</h2>
+                <p class="page-text">矿业开采占雨林破坏的<span class="highlight-red">10%</span>，导致严重的汞污染。</p>
+                
+                <div class="cause-detail">
+                    <div class="cause-visual"></div>
+                    <div class="cause-percentage">10%</div>
+                    <div class="cause-title">矿业开采</div>
+                    <div class="cause-impact">
+                        <p>金矿开采导致大量汞被释放到环境中，污染水源，危害生物和人类健康。</p>
+                        <p>• 每年释放数百吨汞<br>
+                        • 污染河流和食物链<br>
+                        • 危害原住民健康<br>
+                        • 破坏土壤结构</p>
+                    </div>
+                </div>
+            </div>
+            <div class="btn-container">
+                <button class="next-btn" onclick="nextPage()">
+                    查看多米诺效应 <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 页面10: 多米诺效应 - 悬停触发版本 -->
+        <div class="page page-10" id="page10">
+            <div class="page-content">
+                <h2 class="page-title">多米诺效应</h2>
+                <p class="page-text">雨林消失将引发连锁反应，影响全球生态和气候。</p>
+                
+                <div class="domino-scene">
+                    <div class="domino-chain">
+                        <div class="domino-piece" id="domino1">
+                            <div class="domino-label">雨林消失</div>
+                        </div>
+                        <div class="domino-piece" id="domino2">
+                            <div class="domino-label">生物灭绝</div>
+                        </div>
+                        <div class="domino-piece" id="domino3">
+                            <div class="domino-label">气候异常</div>
+                        </div>
+                        <div class="domino-piece" id="domino4">
+                            <div class="domino-label">人类受灾</div>
+                        </div>
+                    </div>
+                    
+                    <button class="reset-domino-btn" onclick="resetDominoes()">
+                        <i class="fas fa-redo"></i> 重置多米诺骨牌
+                    </button>
+                </div>
+                
+                <p class="page-text">鼠标悬停在骨牌上可让其倒下，点击重置按钮恢复直立状态</p>
+            </div>
+            <div class="btn-container">
+                <button class="next-btn" onclick="nextPage()">
+                    寻找希望 <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 页面11: 希望萌芽 -->
+        <div class="page page-11" id="page11">
+            <div class="page-content">
+                <h2 class="page-title">希望萌芽</h2>
+                <p class="page-text">即使在危机中，希望依然存在。<span class="highlight">微小行动能带来巨大改变</span>。</p>
+                
+                <div class="hope-container">
+                    <div class="sprout-animation">
+                        <div class="soil"></div>
+                        <div class="sprout" id="sprout">
+                            <div class="leaf leaf-left"></div>
+                            <div class="leaf leaf-right"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="hope-message">
+                        <p>就像嫩芽破土而出，每一次保护行动都在为雨林的未来注入生机。</p>
+                        <p>• 已有17%雨林受到法律保护<br>
+                        • 原住民保护区证明可持续管理可行<br>
+                        • 全球关注度不断提升<br>
+                        • 科技为保护提供新工具</p>
+                    </div>
+                </div>
+            </div>
+            <div class="btn-container">
+                <button class="next-btn" onclick="nextPage()">
+                    个人行动 <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 页面12: 个人行动指南 -->
+        <div class="page page-12" id="page12">
+            <div class="page-content">
+                <h2 class="page-title">个人行动指南</h2>
+                <p class="page-text">每个人都可以通过日常选择为雨林保护贡献力量。</p>
+                
+                <div class="action-slider">
+                    <div class="action-slide">
+                        <div class="action-icon">🚫</div>
+                        <div class="action-title">拒绝非法木材</div>
+                        <div class="action-desc">购买家具和木制品时，选择有FSC认证的可持续来源产品，拒绝非法木材制品。</div>
+                    </div>
+                    <div class="action-slide">
+                        <div class="action-icon">🛒</div>
+                        <div class="action-title">理性消费</div>
+                        <div class="action-desc">减少肉类消费，特别是牛肉；选择可持续种植的咖啡、可可和棕榈油产品。</div>
+                    </div>
+                    <div class="action-slide">
+                        <div class="action-icon">💧</div>
+                        <div class="action-title">节约资源</div>
+                        <div class="action-desc">减少纸张使用，双面打印，回收废纸；节约用水用电，降低碳足迹。</div>
+                    </div>
+                </div>
+                
+                <p class="page-text">左右滑动查看更多行动建议</p>
+            </div>
+            <div class="btn-container">
+                <button class="next-btn" onclick="nextPage()">
+                    成为守护者 <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 页面13: 社交行动 -->
+        <div class="page page-13" id="page13">
+            <div class="page-content">
+                <h2 class="page-title">成为守护者</h2>
+                <p class="page-text">分享保护理念，让更多人加入守护亚马逊的行列。</p>
+                
+                <div class="declaration-container">
+                    <div class="declaration-card">
+                        <div class="declaration-title">我的守护宣言</div>
+                        <div class="declaration-text">
+                            "我承诺从今天起，关注亚马逊雨林保护，<br>
+                            通过日常选择减少生态足迹，<br>
+                            并呼吁更多人加入守护地球之肺的行列。"
+                        </div>
+                        <div class="action-buttons">
+                            <button class="share-btn" onclick="openShareModal()">
+                                <i class="fas fa-share-alt"></i> 分享宣言
+                            </button>
+                            <button class="restart-btn" onclick="restartJourney()">
+                                <i class="fas fa-redo"></i> 重新开始旅程
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <p class="page-text">分享你的守护宣言，影响更多人关注雨林保护。</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 进度条 -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
